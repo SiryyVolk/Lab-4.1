@@ -1,0 +1,38 @@
+========================================Phase 1==========================================
+#Enter Python command
+@SirryVolk->/workspace/Lab-4.1 (main) $ python
+
+#Exit Python command
+>>> exit()
+
+#Quick HTTP header check with curl
+@SirryVolk->/workspace/Lab-4.1 (main) $ curl -I http://scanme.nmap.org
+
+#Fetch the full page body
+    On the terminal in your codespace try run:
+@SirryVolk->/workspace/Lab-4.1 (main) $ curl http://scanme.nmap.org-o scanme.html
+head -n 40 scanme.html
+
+#Compare curl and requests
+##Enter a Python command
+import requests
+r = requests.get("http://scanme.nmap.org", timeout=5)
+print("Status:", r.status_code)
+print("Final URL:", r.url)
+print("Server header:", r.headers.get("Server"))
+print("Content-Type:", r.headers.get("Content-Type"))
+print("First 200 chars of body:\\n", r.text[:200].replace('\n','\\n'))
+
+#Inspect headers with a different User-Agent
+@SirryVolk->/workspace/Lab-4.1 (main) $ curl -i  -A "MyTestAgent/1.0" https://httpbin.org/headers
+curl -i  https://httpbin.org/headers
+
+=====================================Phase 2=============================================
+#To run the command 
+python3 lab4-1_get.py http://scanme.nmap.org
+
+# Run a lab4-1_parse.py with written file 
+@SiryyVolk ➜ /workspaces/Lab-4.1 (main) $ python3 lab4-1_parse.py http://scanme.nmap.org myfile.json
+
+# Run a lab4-1_header_probe.py with written file
+@SiryyVolk ➜ /workspaces/Lab-4.1 (main) $ python3 lab4-1_header_probe.py http://scanme.nmap.org myfile2.json
